@@ -90,7 +90,8 @@ function setMonkeyPosition() {
 }
 function moveMonkey(direction) {
   if (busy || modal.classList.contains('show') || winScreen.classList.contains('show') || flyingStage.classList.contains('show')) return;
-  monkeyX = Math.max(8, Math.min(92, monkeyX + direction * 5));
+const maxMonkeyX = window.innerWidth <= 650 ? 70 : 92;
+monkeyX = Math.max(8, Math.min(maxMonkeyX, monkeyX + direction * 5));
   setMonkeyPosition();
 }
 function prizeCenter(prize) {

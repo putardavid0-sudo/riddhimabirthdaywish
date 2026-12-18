@@ -325,3 +325,78 @@ button{font:inherit;cursor:pointer}
 
 .gallery-letter-link{display:block;margin-top:13px;color:#a17fa7;text-decoration:none;font-size:11px;font-weight:800}
 .gallery-letter-link:hover{text-decoration:underline}
+
+
+/* MOBILE ARCADE FIX */
+@media (max-width: 650px) {
+  .side-note {
+    display: block !important;
+    width: 100%;
+    max-width: 470px;
+    margin: 12px auto 0;
+    padding: 18px;
+  }
+
+  .saved-card-list {
+    max-height: 260px;
+    overflow-y: auto;
+  }
+
+  .saved-card-row {
+    padding: 12px;
+  }
+
+  .saved-card-row strong {
+    font-size: 12px;
+  }
+
+  .saved-card-row small {
+    font-size: 10px;
+  }
+
+  /* Reserve a dedicated lane for the output printer */
+  .machine-wrap {
+    padding-right: 0 !important;
+  }
+
+  .machine-window {
+    padding-right: 76px;
+  }
+
+  .output-unit {
+    left: auto !important;
+    right: 5px !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: 67px !important;
+    min-height: 100px !important;
+    z-index: 8;
+  }
+
+  .output-label {
+    font-size: 6px !important;
+  }
+
+  .output-slot {
+    height: 32px !important;
+  }
+
+  .output-status {
+    font-size: 5px !important;
+  }
+
+  /* Keep all six gifts away from the printer */
+  .prize-1 { left: 3%; }
+  .prize-2 { left: 17%; }
+  .prize-3 { left: 31%; }
+  .prize-4 { left: 45%; }
+  .prize-5 { left: 59%; }
+  .prize-6 { left: 70%; right: auto; }
+
+  .machine-message {
+    left: 0;
+    right: 75px;
+    font-size: 8px;
+  }
+}
