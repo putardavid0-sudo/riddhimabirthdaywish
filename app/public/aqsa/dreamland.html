@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff7fb"><title>Riddhima's Dreamland 🎠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="dreamland.css"></head>
+<body><div class="orb orb1"></div><div class="orb orb2"></div>
+<header><a href="arcade.html">← Birthday arcade</a><div class="logo">✦ Riddhima's Dreamland ✦</div><div class="tickets">🎟 <b id="count">0</b>/4 rides</div></header>
+<main>
+<section class="intro"><p class="eyebrow">A LITTLE WORLD MADE JUST FOR YOU</p><h1>Welcome to<br><em>Dreamland!</em></h1><p>Four magical rides, unlimited fun and a whole lot of birthday madness. Pick your first ride, birthday girl!</p><div class="hint">✨ Psst… every ride has a little surprise waiting.</div></section>
+<section class="park" aria-label="Interactive amusement park">
+<div class="moon">☾</div><div class="cloud cloud1">☁</div><div class="cloud cloud2">☁</div><div class="sign">🎀　<strong>RIDDHIMA'S<br>MAGIC PARK</strong>　🎀</div><div class="hills"></div>
+<button class="ride ferris" data-ride="ferris" aria-label="Ride the Ferris wheel"><span class="wheel"><i>💗</i><i>💜</i><i>💛</i><i>💙</i><i>💚</i><i>🧡</i><b>✦</b></span><span class="ride-name">WISH WHEEL</span></button>
+<button class="ride carousel" data-ride="carousel" aria-label="Ride the carousel"><span class="canopy">✦ ✧ ✦</span><span class="horses">🐴　🦄　🐴</span><span class="ride-name">MAGIC CAROUSEL</span></button>
+<button class="ride coaster" data-ride="coaster" aria-label="Ride the roller coaster"><span class="track">〰️〰️〰️</span><span class="cart">🎢</span><span class="ride-name">CLOUD COASTER</span></button>
+<button class="ride funhouse" data-ride="funhouse" aria-label="Enter the funhouse"><span class="roof">★</span><span class="mask">🎭</span><span class="door">♡</span><span class="ride-name">SILLY FUNHOUSE</span></button>
+<div class="path"></div><div class="flowers">🌷　🌼　🌸　🌷　🌼　🌸</div><div class="ground"></div><div class="park-tip">TAP ANY RIDE TO HOP ON! 👆</div>
+</section>
+<section class="dock"><div class="dock-head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Where shall we go first?</h2></div><div class="progress"><span id="progress"></span></div></div>
+<div class="cards">
+<button data-open="ferris"><span>🎡</span><b>Wish Wheel</b><small>Make a little birthday wish</small><em>TAKE A RIDE ↗</em></button>
+<button data-open="carousel"><span>🎠</span><b>Magic Carousel</b><small>Spin into the sparkle</small><em>TAKE A RIDE ↗</em></button>
+<button data-open="coaster"><span>🎢</span><b>Cloud Coaster</b><small>A tiny dose of chaos</small><em>TAKE A RIDE ↗</em></button>
+<button data-open="funhouse"><span>🎭</span><b>Silly Funhouse</b><small>Enter at your own risk 😂</small><em>TAKE A RIDE ↗</em></button>
+</div></section></main>
+<div class="modal" id="modal" aria-hidden="true"><article class="ticket"><button class="close" id="close">×</button><div class="sparkles">✦　✧　♡　✧　✦</div><div class="modal-icon" id="modalIcon">🎡</div><p class="eyebrow" id="modalEyebrow">A VIEW FULL OF POSSIBILITIES</p><h2 id="modalTitle">Wish Wheel</h2><p id="modalMessage"></p><div class="stamp">ADMIT ONE · BIRTHDAY GIRL ONLY</div><button class="done" id="done">Back to Dreamland ♡</button></article></div>
+<div class="finale" id="finale" aria-hidden="true"><article><div class="crown">👑</div><p class="eyebrow">DREAMLAND EXPLORER</p><h2>You conquered<br><em>Dreamland!</em></h2><p>Four rides, one very special birthday girl. Hope your year is full of magic, laughter and beautiful surprises.</p><div class="confetti">🎉 🎠 🎀 🎆 🎂</div><a href="index.html">Back to the birthday celebration ♡</a></article></div>
+<script src="dreamland.js"></script></body></html>

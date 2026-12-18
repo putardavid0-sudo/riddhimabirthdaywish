@@ -1,0 +1,327 @@
+*{box-sizing:border-box}
+:root{--pink:#f2a2c0;--pink-dark:#d66f9a;--lav:#c9b9f2;--lav-dark:#8d78c4;--ink:#493c50;--muted:#827588;--cream:#fffaf7}
+html,body{width:100%;height:100%;margin:0}
+body{overflow:hidden;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+.glow{position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:-1}
+.glow-a{width:420px;height:420px;left:-220px;top:-230px;background:#f9dce9}
+.glow-b{width:480px;height:480px;right:-260px;bottom:-280px;background:#e9e0ff}
+.arcade-top{height:70px;width:min(1120px,92vw);margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.back-link{color:#8e7b98;text-decoration:none;font-weight:700;font-size:13px}
+.back-link:hover{text-decoration:underline}
+.mini-brand{font-family:Pacifico,cursive;color:#9a7fbd;font-size:19px}
+.tokens{font-size:13px;font-weight:800;color:#a27c9d;background:#fff;padding:9px 15px;border-radius:30px;box-shadow:0 5px 18px #9275a017}
+.arcade-layout{width:min(1120px,92vw);height:calc(100dvh - 70px);margin:auto;display:grid;grid-template-columns:.8fr 1.35fr .7fr;gap:28px;align-items:center;padding-bottom:35px}
+.intro{align-self:center}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#c17f9e;margin:0 0 14px}
+.intro h1{font:700 clamp(39px,4vw,57px)/1.05 'Playfair Display',serif;margin:0 0 16px;color:#4c3d53}
+.intro h1 em,.win-card h2 em{font-family:Pacifico,cursive;color:#d875a0;font-weight:400;font-style:normal}
+.intro>p:not(.eyebrow){font-size:14px;line-height:1.8;color:var(--muted);max-width:300px}
+.instruction-pill{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid #f0dfeb;border-radius:20px;padding:11px 14px;font-size:11px;font-weight:700;color:#927e9a;box-shadow:0 7px 20px #9275a012;margin-top:12px}
+.machine-wrap{width:100%;max-width:510px;justify-self:center}
+.machine{background:linear-gradient(145deg,#f5c5d9,#d7c8f6);border:7px solid #fff;border-radius:27px;padding:12px;box-shadow:0 20px 55px #8f71932b,inset 0 0 0 2px #ffffff8c;position:relative}
+.machine-header{height:31px;display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#936f99;font-size:10px;font-weight:900;letter-spacing:2px}
+.machine-lights{color:#fff;font-size:12px;letter-spacing:4px;text-shadow:0 0 7px #fff}
+.machine-window{height:min(48vh,370px);min-height:280px;position:relative;overflow:hidden;border:6px solid #fff;border-radius:17px;background:linear-gradient(180deg,#fff9fd 0%,#f7eafd 70%,#f2d9e9 100%);box-shadow:inset 0 8px 20px #b38eb31c}
+.rail{position:absolute;top:12px;left:6%;right:6%;height:8px;border-radius:10px;background:#b7a1d9;box-shadow:0 3px 0 #8e78c4}
+.claw-assembly{position:absolute;top:18px;left:50%;width:54px;height:150px;transform:translateX(-50%);z-index:5;transition:left .16s ease;pointer-events:none}
+.claw-cable{position:absolute;top:0;left:25px;width:4px;height:78px;background:linear-gradient(90deg,#b8a4d7,#fff,#9e88c7);border-radius:5px}
+.claw-head{position:absolute;top:68px;left:9px;width:36px;height:31px;border-radius:12px 12px 15px 15px;background:linear-gradient(135deg,#fff,#d6c4f2);border:3px solid #a88dc9;color:#d77fa4;text-align:center;line-height:25px;font-size:15px;box-shadow:0 4px 6px #866a982b}
+.claw-finger{position:absolute;top:92px;width:8px;height:37px;border:4px solid #987ebc;border-top:0;background:transparent}
+.finger-left{left:10px;border-radius:0 0 0 9px;transform:rotate(12deg);transform-origin:top right}
+.finger-right{right:10px;border-radius:0 0 9px 0;transform:rotate(-12deg);transform-origin:top left}
+.claw-assembly.dropping{height:calc(100% - 18px)}
+.claw-assembly.dropping .claw-cable{height:calc(100% - 75px)}
+.claw-assembly.dropping .claw-head{top:calc(100% - 92px)}
+.claw-assembly.dropping .claw-finger{top:calc(100% - 68px)}
+.claw-assembly.dropping .claw-finger{animation:clawGrab .35s .65s forwards}
+.claw-assembly.lifting{transition:top .55s ease}
+@keyframes clawGrab{to{transform:rotate(0deg) scaleY(.78)}}
+.prize-floor{position:absolute;bottom:21px;left:0;right:0;height:15px;background:linear-gradient(#d7b5e0,#b99bcf);border-radius:50%;box-shadow:0 5px 0 #a78dbd}
+.prize{position:absolute;z-index:2;border:0;background:transparent;font-size:clamp(31px,4vw,48px);filter:drop-shadow(0 6px 4px #866b8b25);transition:transform .35s,opacity .35s;animation:prizeBob 2.7s ease-in-out infinite}
+.prize:hover{transform:translateY(-7px) rotate(-7deg)}
+.prize.collected{opacity:0;transform:translateY(-100px) scale(.2);pointer-events:none}
+.prize-1{left:8%;bottom:28px}.prize-2{left:24%;bottom:30px;animation-delay:-.5s}.prize-3{left:41%;bottom:27px;animation-delay:-1s}.prize-4{left:58%;bottom:29px;animation-delay:-1.4s}.prize-5{left:74%;bottom:28px;animation-delay:-.8s}.prize-6{right:5%;bottom:28px;animation-delay:-1.7s}
+@keyframes prizeBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.machine-message{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.5px;font-weight:800;color:#9a7e9c;z-index:4;pointer-events:none}
+.machine-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 5px 5px}
+.joystick-hint{font-size:9px;font-weight:900;letter-spacing:1px;color:#967aa3}
+.move-controls{display:flex;gap:8px}
+.control-btn{width:42px;height:39px;border:0;border-radius:12px;background:#fff;color:#947bb7;font-size:22px;font-weight:800;box-shadow:0 4px 0 #c5addb;touch-action:manipulation}
+.control-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c5addb}
+.grab-btn{border:0;border-radius:12px;padding:13px 17px;background:#4d4056;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px;box-shadow:0 5px 0 #302638;touch-action:manipulation}
+.grab-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #302638}
+.grab-btn:disabled,.control-btn:disabled{opacity:.45;cursor:not-allowed}
+.machine-foot{display:flex;justify-content:space-between;padding:8px 6px 0;color:#fff;font-size:8px;font-weight:900;letter-spacing:1px}
+.side-note{background:#fff;border:1px solid #f1e3ed;border-radius:22px;padding:22px 18px;box-shadow:0 12px 35px #9275a012}
+.note-icon{font-size:28px}
+.side-note h2{font:700 21px 'Playfair Display',serif;margin:10px 0 7px}
+.side-note>p{font-size:12px;line-height:1.7;color:var(--muted)}
+.progress-track{height:8px;background:#f4eaf3;border-radius:10px;overflow:hidden;margin:16px 0 9px}
+.progress-track span{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#ee9fbe,#a995dd);transition:width .4s}
+.small-note{min-height:40px}
+.reset-btn{border:0;background:transparent;color:#a17ca1;font-size:11px;font-weight:800;padding:5px 0}
+.gift-modal,.win-screen{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:#34283fbb;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.3s}
+.gift-modal.show,.win-screen.show{opacity:1;visibility:visible}
+.modal-backdrop{position:absolute;inset:0}
+.gift-card,.win-card{position:relative;width:min(430px,100%);background:#fffafc;border-radius:25px;padding:32px;text-align:center;box-shadow:0 25px 80px #20152d55;transform:translateY(15px) scale(.97);transition:.3s}
+.show .gift-card,.show .win-card{transform:translateY(0) scale(1)}
+.close-gift{position:absolute;right:14px;top:12px;border:0;background:#f7e8f1;border-radius:50%;width:32px;height:32px;color:#987b9a;font-size:22px}
+.gift-confetti{color:#d88bac;letter-spacing:8px}
+.gift-emoji{font-size:65px;margin:12px 0}
+.gift-label{font-size:9px;font-weight:900;letter-spacing:2px;color:#c27e9e}
+.gift-card h2{font:700 29px 'Playfair Display',serif;margin:8px 0;color:#55455c}
+.gift-card>p:not(.gift-label){font-size:14px;line-height:1.8;color:#827487}
+.continue-btn,.home-btn{display:inline-flex;justify-content:center;align-items:center;border:0;text-decoration:none;border-radius:30px;background:#4d4056;color:#fff;padding:13px 20px;font-size:12px;font-weight:800;margin-top:12px}
+.win-card h2{font:800 43px/1.05 'Playfair Display',serif;margin:8px 0 12px;color:#493c50}
+.win-card>p{font-size:13px;line-height:1.8;color:#827487}
+.win-crown{font-size:48px}
+.mega-gift{font-size:38px;margin:12px}
+.final-note{background:#fff0f6;border-radius:15px;padding:13px}
+.home-btn{background:linear-gradient(110deg,#d982aa,#9b83d0)}
+@media(max-width:900px){.arcade-layout{grid-template-columns:.75fr 1.25fr;gap:20px}.side-note{display:none}.intro h1{font-size:40px}.machine-window{min-height:260px}}
+@media(max-width:650px){body{overflow:auto}.arcade-top{height:60px;width:94vw}.mini-brand{font-size:15px}.back-link,.tokens{font-size:10px}.arcade-layout{height:auto;min-height:calc(100dvh - 60px);width:94vw;display:flex;flex-direction:column;gap:12px;padding:16px 0 30px}.intro{text-align:center}.intro .eyebrow{margin-bottom:7px}.intro h1{font-size:37px;margin-bottom:7px}.intro>p:not(.eyebrow){font-size:12px;max-width:330px;margin:0 auto}.instruction-pill{font-size:9px;margin-top:7px}.machine-wrap{width:min(100%,470px)}.machine{padding:8px;border-width:5px;border-radius:21px}.machine-window{height:300px;min-height:300px}.prize{font-size:35px}.machine-controls{gap:7px}.control-btn{width:38px;height:36px}.grab-btn{padding:12px 11px;font-size:9px}.machine-foot{font-size:7px}.gift-card,.win-card{padding:26px 21px}.win-card h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Monkey replaces the claw: it rides down, picks up a prize, then visits the output printer. */
+.claw-assembly{display:none!important}
+.monkey-assembly{position:absolute;top:18px;left:50%;width:90px;height:170px;transform:translateX(-50%);z-index:6;transition:left .16s ease,top .55s cubic-bezier(.2,.75,.25,1);pointer-events:none}
+.monkey-cable{position:absolute;top:0;left:43px;width:4px;height:74px;border-radius:8px;background:linear-gradient(90deg,#b7a1d9,#fff,#9e88c7)}
+.arcade-monkey{position:absolute;top:57px;left:2px;width:88px;height:85px;transform-origin:top center;transition:transform .25s}
+.monkey-body{display:block;font-size:65px;line-height:1;filter:drop-shadow(0 6px 4px #866b8b30);transform:scaleX(-1)}
+.monkey-grab-hand{position:absolute;right:0;top:34px;font-size:20px;transform:rotate(-28deg)}
+.monkey-carry{position:absolute;right:-12px;bottom:-4px;font-size:29px;opacity:0;transform:scale(.4) rotate(-15deg);transition:opacity .2s,transform .25s}
+.monkey-assembly.picking .monkey-carry{opacity:1;transform:scale(1) rotate(8deg)}
+.monkey-assembly.picking .arcade-monkey{transform:rotate(-9deg)}
+.monkey-assembly.to-output .arcade-monkey{transform:translate(95px,-18px) rotate(18deg)}
+.monkey-assembly.to-output .monkey-cable{height:40px}
+.monkey-assembly.returning .arcade-monkey{transform:rotate(-4deg)}
+.output-unit{position:absolute;right:12px;top:42%;width:104px;min-height:118px;z-index:7;padding:9px 7px 8px;border:3px solid #fff;border-radius:13px;background:linear-gradient(145deg,#d8c8f4,#f4c9dc);box-shadow:0 7px 16px #8e70a52b;text-align:center}
+.output-label{font-size:7px;line-height:1.3;font-weight:900;letter-spacing:.6px;color:#806b99}
+.output-slot{height:35px;margin:8px 2px 5px;border-radius:7px;background:#55445f;box-shadow:inset 0 3px 8px #20162980;display:grid;place-items:center;position:relative;overflow:hidden}
+.slot-glow{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#f7cfe5aa,transparent);animation:slotShimmer 2s infinite}
+.slot-card-icon{position:relative;font-size:19px}
+.output-status{font-size:6px;line-height:1.4;font-weight:900;letter-spacing:.35px;color:#725d86}
+@keyframes slotShimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* The printer ejects a large readable message card after the monkey delivers the gift. */
+.flying-card-stage{position:fixed;inset:0;z-index:35;display:grid;place-items:center;pointer-events:none;visibility:hidden}
+.flying-card-stage.show{visibility:visible}
+.flying-message-card{width:min(510px,calc(100vw - 38px));min-height:300px;padding:30px 34px 25px;border-radius:24px;border:2px solid #f1d6e8;background:linear-gradient(145deg,#fff,#fff4fa 58%,#f2edff);box-shadow:0 25px 90px #38223f55;text-align:center;opacity:0;transform:translate(34vw,22vh) rotate(12deg) scale(.55)}
+.flying-card-stage.show .flying-message-card{animation:cardFlyIn .85s cubic-bezier(.16,.82,.22,1) forwards}
+.flying-card-stage.hold .flying-message-card{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+.card-topline{font-size:10px;letter-spacing:2px;font-weight:900;color:#b77a9e}
+.flying-card-emoji{font-size:48px;margin:13px 0 7px}
+.flying-message-card h2{font:700 clamp(25px,4vw,34px)/1.15 'Playfair Display',serif;color:#55445e;margin:5px 0 12px}
+.flying-message-card p{font-size:clamp(15px,2vw,18px);line-height:1.75;color:#7d6d83;margin:0 auto;max-width:410px}
+.card-signoff{margin-top:22px;padding-top:13px;border-top:1px dashed #e4c6d9;color:#ad82a6;font-size:9px;font-weight:900;letter-spacing:1.7px}
+@keyframes cardFlyIn{0%{opacity:0;transform:translate(35vw,25vh) rotate(14deg) scale(.48)}65%{opacity:1;transform:translate(-2vw,-2vh) rotate(-3deg) scale(1.04)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+@media(max-width:650px){
+  .monkey-assembly{width:80px}
+  .monkey-body{font-size:58px}
+  .flying-message-card{min-height:270px;padding:25px 22px 20px}
+}
+
+
+/* Integrated output chute: fixed inside the main glass cabinet on its right wall. */
+.machine{position:relative}
+.machine-window{position:relative;padding-right:92px}
+.output-unit{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:82px;min-height:112px;z-index:8;padding:8px 6px;
+  border:3px solid #fff;border-radius:13px;
+  background:linear-gradient(145deg,#d8c8f4,#f4c9dc);
+  box-shadow:0 5px 14px #8e70a52b,inset 0 0 0 1px #ffffff80;
+  text-align:center;
+}
+.output-label{font-size:6px;line-height:1.35;letter-spacing:.45px}
+.output-slot{height:36px;margin:8px 1px 6px}
+.output-status{font-size:5.5px}
+.prize-1{left:7%}.prize-2{left:24%}.prize-3{left:41%}.prize-4{left:57%}.prize-5{left:71%}.prize-6{left:82%}
+.monkey-assembly{z-index:9}
+.monkey-assembly.to-output .arcade-monkey{transform:translate(76px,22px) rotate(10deg)}
+.monkey-assembly.to-output .monkey-cable{height:62px}
+.monkey-assembly.picking .monkey-carry,
+.monkey-assembly.to-output .monkey-carry{opacity:1;transform:scale(1) rotate(8deg)}
+.output-unit.receiving .output-slot{box-shadow:inset 0 0 0 3px #ffe3a7,0 0 14px #f8c76b}
+.output-unit.receiving .slot-card-icon{animation:slotReceive .45s ease}
+@keyframes slotReceive{0%{transform:translateY(-20px) scale(.5);opacity:0}70%{transform:translateY(2px) scale(1.2)}100%{transform:translateY(0) scale(1);opacity:1}}
+@media(max-width:650px){
+  .machine-window{padding-right:78px}
+  .output-unit{right:4px;width:69px;min-height:95px;padding:6px 4px}
+  .output-label{font-size:5px}
+  .output-slot{height:30px;margin:6px 0 4px}
+  .output-status{font-size:4.8px}
+  .prize-4{left:55%}.prize-5{left:69%}.prize-6{left:80%}
+  .monkey-assembly.to-output .arcade-monkey{transform:translate(63px,22px) rotate(10deg)}
+}
+
+
+/* Exterior card-output module: mounted outside the right wall of the prize cabinet. */
+.machine{overflow:visible}
+.machine-window{padding-right:0;overflow:hidden}
+.output-unit{
+  position:absolute;left:calc(100% + 9px);right:auto;top:50%;
+  transform:translateY(-50%);width:100px;min-height:132px;
+  z-index:12;padding:10px 8px;border:4px solid #fff;border-radius:15px;
+  background:linear-gradient(145deg,#d8c8f4,#f4c9dc);
+  box-shadow:0 9px 22px #8e70a544,inset 0 0 0 1px #ffffff90;
+  text-align:center;
+}
+.output-unit:before{content:"";position:absolute;left:-13px;top:50%;width:13px;height:8px;transform:translateY(-50%);background:#bda7d9;border-radius:5px 0 0 5px}
+.output-label{font-size:7px;line-height:1.35;letter-spacing:.55px}
+.output-slot{height:43px;margin:10px 2px 7px;border-radius:8px}
+.output-status{font-size:6px}
+.output-unit.receiving{animation:printerReceive .5s ease}
+.output-unit.receiving .output-slot{box-shadow:inset 0 0 0 3px #ffe3a7,0 0 17px #f8c76b}
+@keyframes printerReceive{0%,100%{transform:translateY(-50%) scale(1)}45%{transform:translateY(-50%) scale(1.06)}}
+
+/* More expressive monkey movement: bend, reach, grab, lift and carry. */
+.monkey-assembly{transition:left .72s cubic-bezier(.22,.75,.2,1),top .72s cubic-bezier(.22,.75,.2,1)}
+.arcade-monkey{transition:transform .28s ease}
+.monkey-body{transform-origin:50% 75%;transition:transform .3s ease}
+.monkey-grab-hand{top:34px;right:0;transform-origin:4px 4px;transition:transform .25s ease}
+.monkey-carry{right:-16px;bottom:-2px;font-size:32px;z-index:3}
+.monkey-assembly.reaching .arcade-monkey{transform:rotate(15deg) translateY(9px)}
+.monkey-assembly.reaching .monkey-body{transform:scaleX(-1) rotate(-12deg) scaleY(1.08)}
+.monkey-assembly.reaching .monkey-grab-hand{transform:rotate(68deg) translate(7px,7px)}
+.monkey-assembly.grabbing .arcade-monkey{animation:monkeyGrabDip .55s ease-in-out}
+.monkey-assembly.grabbing .monkey-grab-hand{transform:rotate(112deg) translate(12px,8px)}
+.monkey-assembly.grabbing .monkey-carry{opacity:1;transform:scale(1.12) rotate(-9deg)}
+.monkey-assembly.lifting .arcade-monkey{animation:monkeyLift .65s cubic-bezier(.2,.8,.2,1)}
+.monkey-assembly.to-output .arcade-monkey{transform:translate(5px,2px) rotate(12deg)}
+.monkey-assembly.to-output .monkey-grab-hand{transform:rotate(45deg)}
+.monkey-assembly.to-output .monkey-carry{opacity:1;transform:scale(1) rotate(8deg)}
+.monkey-assembly.returning .arcade-monkey{transform:rotate(-5deg)}
+@keyframes monkeyGrabDip{0%,100%{transform:rotate(15deg) translateY(9px)}35%{transform:rotate(23deg) translateY(16px) scale(.96)}70%{transform:rotate(8deg) translateY(5px) scale(1.03)}}
+@keyframes monkeyLift{0%{transform:translateY(10px) rotate(12deg)}55%{transform:translateY(-12px) rotate(-8deg)}100%{transform:translateY(0) rotate(0)}}
+@media(max-width:900px){
+  .output-unit{left:calc(100% + 5px);width:83px;min-height:112px;padding:7px 5px}
+  .output-label{font-size:5.5px}.output-slot{height:35px;margin:7px 1px 5px}
+  .output-status{font-size:5px}
+}
+@media(max-width:650px){
+  .machine-wrap{padding-right:62px;box-sizing:border-box}
+  .output-unit{left:calc(100% - 56px);top:auto;bottom:12px;transform:none;width:70px;min-height:92px;padding:6px 4px}
+  .output-unit:before{display:none}
+  .output-label{font-size:4.8px}.output-slot{height:27px;margin:5px 0 4px}
+  .output-status{font-size:4.5px}
+}
+
+
+/* LARGE DESKTOP PRESENTATION — use more of the available screen and improve legibility. */
+@media(min-width:1100px){
+  .arcade-top{width:min(1450px,96vw);height:78px}
+  .arcade-layout{
+    width:min(1450px,96vw);
+    height:calc(100dvh - 78px);
+    grid-template-columns:minmax(260px,.78fr) minmax(600px,1.65fr) minmax(230px,.72fr);
+    gap:34px;padding:0 22px 28px;
+  }
+  .machine-wrap{max-width:720px;width:100%}
+  .machine{padding:17px;border-width:8px;border-radius:32px}
+  .machine-header{height:39px;font-size:12px;padding:0 13px}
+  .machine-window{height:min(58vh,520px);min-height:430px;border-width:7px;border-radius:21px}
+  .rail{top:15px;height:10px}
+  .prize{font-size:clamp(42px,3.5vw,64px)}
+  .prize-floor{height:19px;bottom:25px}
+  .machine-message{font-size:11px;bottom:7px}
+  .machine-controls{padding:17px 9px 7px;gap:14px}
+  .joystick-hint{font-size:11px}
+  .control-btn{width:54px;height:48px;font-size:27px;border-radius:15px}
+  .move-controls{gap:12px}
+  .grab-btn{font-size:13px;padding:16px 24px;border-radius:14px}
+  .machine-foot{font-size:10px;padding:10px 9px 0}
+  .intro .eyebrow{font-size:12px;letter-spacing:2.2px}
+  .intro h1{font-size:clamp(52px,4.4vw,72px)}
+  .intro>p:not(.eyebrow){font-size:17px;line-height:1.85;max-width:370px}
+  .instruction-pill{font-size:13px;padding:14px 17px}
+  .side-note{padding:27px 24px;border-radius:25px}
+  .note-icon{font-size:35px}
+  .side-note h2{font-size:27px}
+  .side-note>p{font-size:15px;line-height:1.8}
+  .small-note{min-height:52px}
+  .reset-btn{font-size:13px}
+  .tokens{font-size:15px;padding:11px 18px}
+  .mini-brand{font-size:23px}
+  .back-link{font-size:15px}
+  .monkey-assembly{width:112px;height:190px}
+  .monkey-cable{left:53px;width:5px;height:86px}
+  .arcade-monkey{top:67px;width:108px;height:100px}
+  .monkey-body{font-size:82px}
+  .monkey-grab-hand{font-size:25px;top:42px}
+  .monkey-carry{font-size:40px;right:-21px}
+  .output-unit{width:124px;min-height:156px;padding:13px 10px}
+  .output-label{font-size:9px}
+  .output-slot{height:52px;margin:12px 2px 9px}
+  .slot-card-icon{font-size:25px}
+  .output-status{font-size:8px}
+  .flying-message-card{width:min(620px,calc(100vw - 50px));min-height:360px;padding:38px 46px 32px}
+  .card-topline{font-size:12px}
+  .flying-card-emoji{font-size:60px}
+  .flying-message-card h2{font-size:40px}
+  .flying-message-card p{font-size:20px;line-height:1.8}
+  .card-signoff{font-size:11px}
+}
+@media(min-width:1400px) and (min-height:850px){
+  .machine-window{height:min(62vh,570px);min-height:480px}
+  .machine-wrap{max-width:760px}
+}
+@media(max-width:1099px) and (min-width:651px){
+  .arcade-layout{width:96vw;grid-template-columns:.78fr 1.35fr;gap:22px}
+  .machine-wrap{max-width:600px}
+  .machine-window{height:min(52vh,430px);min-height:340px}
+  .intro h1{font-size:clamp(42px,5vw,58px)}
+  .intro>p:not(.eyebrow){font-size:15px}
+  .side-note{display:none}
+}
+/* Mobile remains stacked, but all controls and labels are comfortably readable. */
+@media(max-width:650px){
+  .arcade-top{width:94vw}
+  .machine-window{height:300px;min-height:300px}
+  .machine-message{font-size:9px}
+  .machine-header{font-size:9px}
+  .grab-btn{font-size:9px}
+  .flying-message-card p{font-size:16px}
+}
+
+.dreamland-btn{display:inline-flex;justify-content:center;text-decoration:none;border-radius:30px;background:linear-gradient(110deg,#d982aa,#9b83d0);color:#fff;padding:13px 20px;font-size:12px;font-weight:900;margin:10px 5px 0;box-shadow:0 6px 18px #b88ab833}
+
+
+/* Saved message cards: a readable, line-by-line library in the right panel. */
+.saved-surprises{margin-top:19px;padding-top:15px;border-top:1px solid #f0e3ef}
+.saved-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8e709e;font-size:12px;font-weight:900}
+.saved-heading span:last-child{display:grid;place-items:center;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#f8e9f2;color:#b4779c;font-size:10px}
+.saved-hint{font-size:10px!important;line-height:1.5!important;margin:6px 0 9px!important;color:#9a8a9e!important}
+.saved-card-list{display:flex;flex-direction:column;gap:7px;max-height:210px;overflow-y:auto;padding:2px 4px 2px 0;scrollbar-width:thin;scrollbar-color:#d9bfd9 transparent}
+.saved-card-row{display:flex;align-items:center;gap:9px;width:100%;border:1px solid #f0e1ed;border-radius:11px;background:#fff9fd;padding:9px 10px;text-align:left;color:#6d5a75;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.saved-card-row:hover{transform:translateX(3px);border-color:#dfb9d4;background:#fff2f8}
+.saved-card-row .saved-emoji{font-size:20px;flex:0 0 25px;text-align:center}
+.saved-card-row .saved-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.saved-card-row strong{font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-card-row small{font-size:9px;color:#a18da4}
+.saved-empty{padding:12px 9px;border:1px dashed #ead8e8;border-radius:11px;color:#a18fa5;font-size:10px;line-height:1.5;text-align:center}
+.gift-modal .gift-card{max-height:85vh;overflow:auto}
+@media(min-width:1100px){
+  .saved-heading{font-size:14px}
+  .saved-hint{font-size:11px!important}
+  .saved-card-list{max-height:270px}
+  .saved-card-row{padding:11px 12px}
+  .saved-card-row strong{font-size:12px}
+  .saved-card-row small{font-size:10px}
+  .saved-card-row .saved-emoji{font-size:23px}
+  .saved-empty{font-size:11px;padding:15px 10px}
+}
+@media(max-width:1099px) and (min-width:651px){
+  .side-note{display:block;max-height:75vh;overflow:auto}
+  .saved-card-list{max-height:150px}
+}
+@media(max-width:650px){
+  .saved-card-list{max-height:180px}
+  .saved-card-row{padding:9px}
+  .saved-card-row strong{font-size:11px}
+}
+
+.gallery-letter-link{display:block;margin-top:13px;color:#a17fa7;text-decoration:none;font-size:11px;font-weight:800}
+.gallery-letter-link:hover{text-decoration:underline}

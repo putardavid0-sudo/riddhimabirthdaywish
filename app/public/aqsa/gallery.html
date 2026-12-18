@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7fb">
+<title>Riddhima's Little Gallery 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+  <a href="arcade.html">← Back to arcade</a>
+  <div class="logo">♡ Little Moments, Big Smiles ♡</div>
+  <span class="step">THE PHOTO GALLERY</span>
+</header>
+<main>
+  <p class="eyebrow">A LITTLE PHOTO PARADE</p>
+  <h1>Look who's <em>the star!</em></h1>
+  <p class="intro">Some people make ordinary days feel special. Today, this little gallery is all about you. 💗</p>
+  <section class="gallery" id="gallery">
+    <button class="photo-card tilt-a" data-photo="0" aria-label="Open photo 1"><img src="images/riddhima-01.webp" alt="Riddhima portrait"><span>THE CUTEST HUMAN</span></button>
+    <button class="photo-card tilt-b" data-photo="1" aria-label="Open photo 2"><img src="images/riddhima-02.webp" alt="Riddhima selfie"><span>MAIN CHARACTER ENERGY</span></button>
+    <button class="photo-card tilt-c" data-photo="2" aria-label="Open photo 3"><img src="images/riddhima-03.webp" alt="Riddhima portrait"><span>100% BANDARIYA</span></button>
+    <button class="photo-card tilt-d" data-photo="3" aria-label="Open photo 4"><img src="images/riddhima-04.webp" alt="Riddhima mirror selfie"><span>FOREVER FAVOURITE</span></button>
+    <button class="photo-card tilt-e" data-photo="4" aria-label="Open photo 5"><img src="images/riddhima-05.webp" alt="Riddhima selfie"><span>THE VIBE ✨</span></button>
+    <button class="photo-card tilt-f" data-photo="5" aria-label="Open photo 6"><img src="images/riddhima-06.webp" alt="A favourite memory"><span>ONE OF A KIND ♡</span></button>
+    <button class="photo-card tilt-a" data-photo="6" aria-label="Open photo 7"><img src="images/riddhima-07.webp" alt="Riddhima in a white saree"><span>ETHEREAL ELEGANCE ✨</span></button>
+    <button class="photo-card tilt-b" data-photo="7" aria-label="Open photo 8"><img src="images/riddhima-08.webp" alt="Riddhima enjoying a drink"><span>COFFEE & CUTE MOMENTS 💗</span></button>
+    <button class="photo-card tilt-c" data-photo="8" aria-label="Open photo 9"><img src="images/riddhima-09.webp" alt="Riddhima selfie"><span>THAT LITTLE SMILE ♡</span></button>
+    <button class="photo-card tilt-d" data-photo="9" aria-label="Open photo 10"><img src="images/riddhima-10.webp" alt="Riddhima mirror selfie"><span>MAIN CHARACTER ✨</span></button>
+    <button class="photo-card tilt-e" data-photo="10" aria-label="Open photo 11"><img src="images/riddhima-11.webp" alt="Riddhima in a pink top"><span>PRETTY IN PINK 💗</span></button>
+  </section>
+  <div class="gallery-bottom">
+    <p>Every picture has a story. Every smile is a favourite. ♡</p>
+    <button id="toCake" class="next-btn">Now, let's choose your cake 🎂</button>
+  </div>
+</main>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="closeLightbox" aria-label="Close">×</button>
+  <button class="lightbox-arrow prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+  <img id="lightboxImage" src="images/riddhima-01.webp" alt="Expanded Riddhima photo">
+  <button class="lightbox-arrow next" id="nextPhoto" aria-label="Next photo">›</button>
+  <div class="lightbox-caption" id="lightboxCaption">THE CUTEST HUMAN</div>
+</div>
+<script src="gallery.js"></script>
+</body>
+</html>

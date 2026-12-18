@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#fff8fb">
+<title>Choose Riddhima's Birthday Cake 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cake.css">
+</head>
+<body>
+<div class="cake-ambient ambient-a"></div><div class="cake-ambient ambient-b"></div>
+<header class="cake-header">
+  <a href="gallery.html" class="back-link">← Photo gallery</a>
+  <div class="cake-brand">A Cake Made Just For You 🎂</div>
+  <span class="step-tag">THE GRAND FINALE</span>
+</header>
+
+<main class="selector-page" id="selectorPage">
+  <p class="eyebrow">THE MOST IMPORTANT DECISION OF THE DAY</p>
+  <h1>Pick your <em>birthday cake!</em></h1>
+  <p class="intro">Choose the one that makes you go "OMG, THIS ONE!" No wrong answers, birthday girl. 💛</p>
+
+  <section class="cake-options" id="cakeOptions" aria-label="Choose a birthday cake">
+    <button class="cake-option selected" data-cake="strawberry" aria-pressed="true">
+      <span class="option-ribbon">SWEET & PRETTY</span>
+      <span class="mini-cake strawberry-mini"><i class="mini-candle"></i><b></b><span></span><small>♡ ♡ ♡</small></span>
+      <strong>Strawberry Bliss</strong><small>Pink buttercream · berry filling</small>
+      <span class="choose-indicator">✓ Selected</span>
+    </button>
+    <button class="cake-option" data-cake="chocolate" aria-pressed="false">
+      <span class="option-ribbon">CHOCO LOVER</span>
+      <span class="mini-cake chocolate-mini"><i class="mini-candle"></i><b></b><span></span><small>✦ ✦ ✦</small></span>
+      <strong>Chocolate Dream</strong><small>Rich cocoa · silky ganache</small>
+      <span class="choose-indicator">Select this cake</span>
+    </button>
+    <button class="cake-option" data-cake="royal" aria-pressed="false">
+      <span class="option-ribbon">ROYAL TREATMENT</span>
+      <span class="mini-cake royal-mini"><i class="mini-candle"></i><b></b><span></span><small>♛ ♛ ♛</small></span>
+      <strong>Royal Velvet</strong><small>Lavender velvet · golden pearls</small>
+      <span class="choose-indicator">Select this cake</span>
+    </button>
+    <button class="cake-option" data-cake="floral" aria-pressed="false">
+      <span class="option-ribbon">GARDEN PARTY</span>
+      <span class="mini-cake floral-mini"><i class="mini-candle"></i><b></b><span></span><small>✿ ✿ ✿</small></span>
+      <strong>Floral Garden</strong><small>Soft pistachio · floral cream</small>
+      <span class="choose-indicator">Select this cake</span>
+    </button>
+  </section>
+
+  <div class="selection-footer">
+    <p id="selectionText">You picked: <strong>Strawberry Bliss</strong> 🍓</p>
+    <button class="main-action" id="startBaking">Bake this beauty ✨</button>
+  </div>
+</main>
+
+<section class="experience" id="experience" aria-hidden="true">
+  <div class="experience-top">
+    <a href="gallery.html" class="back-link">← Back to gallery</a>
+    <div class="selected-pill" id="selectedPill">🍓 STRAWBERRY BLISS</div>
+    <button class="close-experience" id="closeExperience" aria-label="Close cake experience">×</button>
+  </div>
+
+  <div class="experience-content">
+    <div class="phase-copy" id="phaseCopy">
+      <p class="eyebrow">MADE WITH EXTRA PYAAR</p>
+      <h2 id="phaseTitle">Your cake is ready!</h2>
+      <p id="phaseDescription">One special cake, for one very special bandariya.</p>
+    </div>
+
+    <div class="cake-stage" id="cakeStage">
+      <div class="stage-glow"></div>
+      <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div><div class="sparkle sparkle-three">♡</div>
+      <div class="cake-stand"><div class="stand-top"></div><div class="stand-stem"></div><div class="stand-foot"></div></div>
+      <div class="cake-model" id="cakeModel" data-cake="strawberry">
+        <div class="candles" id="candles">
+          <div class="candle candle-one"><span class="wick"></span><i class="flame"></i><b class="smoke"></b></div>
+          <div class="candle candle-two"><span class="wick"></span><i class="flame"></i><b class="smoke"></b></div>
+          <div class="candle candle-three"><span class="wick"></span><i class="flame"></i><b class="smoke"></b></div>
+        </div>
+        <div class="cake-topper" id="cakeTopper">♡ RIDDHIMA ♡</div>
+        <div class="cake-top"></div>
+        <div class="cake-tier tier-upper"><div class="frosting-drips"></div><div class="tier-decoration">✿　♡　✿</div></div>
+        <div class="cake-tier tier-lower"><div class="tier-decoration">♡　✦　♡　✦　♡</div></div>
+        <div class="cake-slice" id="cakeSlice"><div class="slice-top"></div><div class="slice-side"></div></div>
+      </div>
+      <div class="knife" id="cakeKnife" aria-hidden="true"><span class="knife-blade"></span><span class="knife-handle"></span></div>
+      <div class="cut-sparks" id="cutSparks" aria-hidden="true"></div>
+    </div>
+
+    <div class="phase-controls" id="phaseControls">
+      <p class="instruction" id="instruction">Take a deep breath and make a wish. 🌟</p>
+      <button class="main-action" id="phaseAction">💨 Blow out the candles</button>
+    </div>
+    <div class="countdown" id="countdown" aria-live="polite" hidden>3</div>
+    <div class="quote-panel" id="quotePanel" hidden>
+      <p class="eyebrow">A LITTLE WISH FOR YOU</p>
+      <h2 id="quoteText">Yo Riddhima!</h2>
+      <p class="quote-progress" id="quoteProgress">1 OF 5</p>
+      <button class="main-action" id="nextQuote">Next little wish ♡</button>
+    </div>
+  </div>
+
+  <div class="experience-footer">A WHOLE LOT OF LOVE · 20.12.2026 ♡</div>
+</section>
+
+<div class="baking-screen" id="bakingScreen" aria-hidden="true">
+  <div class="oven-icon">♨️</div>
+  <p class="eyebrow">A PINCH OF MAGIC, A LOT OF PYAAR</p>
+  <h2>Baking your cake...</h2>
+  <div class="baking-dots"><i></i><i></i><i></i></div>
+  <p id="bakingName">Strawberry Bliss is getting ready!</p>
+</div>
+
+<div class="final-screen" id="finalScreen" aria-hidden="true">
+  <div class="final-confetti">✦　♡　✧　🎉　✿　✦</div>
+  <div class="final-cake">🎂</div>
+  <p class="eyebrow">THE SWEETEST ENDING</p>
+  <h2>Happy Birthday,<br><em>Riddhima!</em></h2>
+  <p>May this year be full of laughter, little adventures, big wins and all the happiness you deserve. 💗</p>
+  <button class="lets-celebrate-btn" id="letsCelebrate">🎉 LET’S CELEBRATE! 🎉</button>
+  <div class="final-actions">
+    <button class="main-action" id="replayCake">One more cake? 🎂</button>
+    <a class="secondary-action" href="gallery.html">Back to photo gallery</a>
+    <a class="secondary-action" href="index.html">Back to birthday home</a>
+  </div>
+</div>
+
+
+<div class="party-screen" id="partyScreen" aria-hidden="true">
+  <div class="party-topline">RIDDHIMA’S BIRTHDAY PARTY</div>
+  <button class="party-close" id="partyClose" aria-label="Close celebration">×</button>
+  <div class="party-center">
+    <div class="party-kicker">TONIGHT IS ALL ABOUT YOU</div>
+    <h2>HAPPY BIRTHDAY<br><em>RIDDHIMA!</em></h2>
+    <p>Dance, laugh, make a wish… this moment is YOURS! 💗</p>
+    <div class="party-cake-emoji">🎂</div>
+    <button class="music-toggle" id="musicToggle">♫ Play birthday song</button>
+    <p class="party-hint">Tap anywhere for more fireworks ✨</p>
+  </div>
+  <div class="fireworks-layer" id="fireworksLayer"></div>
+  <div class="party-poppers" aria-hidden="true"><span>🎉</span><span>🎊</span><span>🥳</span><span>🎉</span></div>
+</div>
+
+<script src="cake.js"></script>
+</body>
+</html>

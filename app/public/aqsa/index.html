@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fffaf7" />
+  <title>Happy Birthday Riddhima 💛</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="sparkle-layer" aria-hidden="true"><i>✦</i><i>💛</i><i>✧</i><i>✦</i><i>💛</i><i>✧</i><i>✺</i></div>
+  <header class="topbar"><div class="brand"><span class="brand-mark">✿</span> a little something</div><span class="top-note">MADE WITH LOTS OF PYAAR <b>💛</b></span></header>
+
+  <main class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> TODAY IS ALL ABOUT YOU <span></span></p>
+      <h1 aria-label="Happy Birthday, Riddhima!"><span class="title-line line-one">Happy</span><span class="title-line line-two">Birthday,</span><em class="name-line">Riddhima!</em></h1>
+      <p class="hero-sub">A tiny corner of the internet, made for one very special human (and certified bandariya). 💛</p>
+      <button class="primary-btn" id="celebrateButton">Let's celebrate <span>↓</span></button>
+      <p class="tiny-note">P.S. You are legally required to smile today. 😌</p>
+    </div>
+
+    <div class="monkey-stage" id="monkeyStage" aria-label="A swinging monkey with a party popper">
+      <div class="swing-rig" id="swingRig">
+        <div class="swing-rope"></div>
+        <div class="monkey" id="swingingMonkey">
+          <span class="monkey-emoji">🐒</span>
+          <span class="rope-hand">✊</span>
+          <span class="popper-arm"><span class="party-popper" id="partyPopper">🎉</span></span>
+          <span class="monkey-caption">BANDARIYA ALERT!</span>
+        </div>
+      </div>
+      <span class="monkey-trail trail-one">✦</span><span class="monkey-trail trail-two">💛</span>
+      <span class="aim-hint">MOVE POINTER · CLICK TO PARTY!</span>
+    </div>
+
+    <div class="hero-art" aria-label="A cute illustrated birthday cake with floating balloons">
+      <div class="sunburst"></div>
+      <div class="float-heart heart-a">💛</div><div class="float-heart heart-b">💛</div><div class="float-star star-a">✦</div><div class="float-star star-b">✧</div>
+      <button class="balloon balloon-pink" aria-label="Pop pink balloon"><span></span></button>
+      <button class="balloon balloon-purple" aria-label="Pop purple balloon"><span></span></button>
+      <button class="balloon balloon-yellow" aria-label="Pop yellow balloon"><span></span></button>
+      <button class="balloon balloon-extra extra-one" aria-label="Pop peach balloon"><span></span></button>
+      <button class="balloon balloon-extra extra-two" aria-label="Pop blue balloon"><span></span></button>
+      <button class="balloon balloon-extra extra-three" aria-label="Pop mint balloon"><span></span></button>
+      <button class="balloon balloon-extra extra-four" aria-label="Pop lilac balloon"><span></span></button>
+      <button class="balloon balloon-extra extra-five" aria-label="Pop coral balloon"><span></span></button>
+      <button class="balloon balloon-extra extra-six" aria-label="Pop butter-yellow balloon"><span></span></button>
+      <div class="cake-wrap">
+        <div class="cake-spark">✧</div><div class="candle"><i></i></div>
+        <div class="cake-top"></div><div class="cake-layer layer-top"><b class="icing-drip"></b></div><div class="cake-layer layer-bottom"><b class="icing-drip"></b></div>
+        <div class="cake-plate"></div><div class="cake-deco">💛　✿　💛</div>
+      </div>
+      <div class="art-caption">one slice of happiness, please!</div>
+    </div>
+    <div class="bottom-note"><span>✦</span> A WHOLE LOT OF LOVE, JUST FOR YOU <span>✦</span></div>
+  </main>
+
+  <section class="next-page" id="nextPage" aria-hidden="true">
+    <div class="next-glow"></div><div class="next-sparkles" aria-hidden="true">✦　💛　✧　✿　✦</div>
+    <p class="eyebrow"><span></span> THE CELEBRATION CONTINUES <span></span></p>
+    <div class="next-cake" aria-hidden="true">🎂</div>
+    <h2>Yayyy, <em>Riddhima!</em></h2>
+    <p class="next-message"> Keep smiling, keep being your wonderfully pagal self! 💛</p>
+    <div class="next-actions">
+      <a class="arcade-launch" id="arcadeLaunch" href="arcade.html">Play the birthday arcade <span>🎮</span></a>
+      <button class="primary-btn" id="openLetter" hidden>Open your little letter <span>💛</span></button>
+      <button class="back-btn" id="backHome">← Back to birthday</button>
+    </div>
+    <div class="next-footer">MADE WITH LOTS OF PYAAR · 20.12.2026</div>
+  </section>
+
+  <div class="wish-toast" id="wishToast" role="status" aria-live="polite"></div>
+  <div class="modal" id="letterModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="closeBackdrop"></div>
+    <article class="letter-modal">
+      <button class="close-modal" id="closeLetter" aria-label="Close letter">×</button>
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-sparkles">✦　★　✿　★　✦</div>
+        <p class="envelope-kicker">TOP SECRET BESTIE MAIL</p>
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter"><span>BESTIE MAIL</span><b>☺</b></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal">★</div>
+        </div>
+        <h2 class="envelope-title">A little note<br><em>for my favourite pagal</em> ✨</h2>
+        <p class="envelope-subtitle">Warning: contains bakwaas, memories & lots of dosti!</p>
+        <button class="read-letter-btn" id="readLetterBtn">Open the secret note ✨</button>
+      </div>
+      <section class="letter-reveal" id="letterReveal" hidden>
+        <div class="modal-top"><span>★ BESTIE CONFIDENTIAL ★</span><span>20 · 12 · 2026</span></div>
+        <h2 id="modalTitle">Happy birthday, <em>meri cuti Bandariya!</em> 🥳</h2>
+      <div class="letter-body">
+        <p>Kaisi hai? Hope krta hu aachi hi hogi. Tujhe kya hoga, itna acha dost hai tere pass to 😁😁</p>
+        <p>But thankyou re, more than 6 years and still counting. Tu saath rahi hai. Aur pagal buddhi, ye bilkul mt sochiyo ki tune mera rona suna nhi ya jab bhee mujhe jarurat rahi tu nhi rahi.</p>
+        <p>Ye sab mt socha kr. Samajhta hu teri bhee problems thi uss time pe, but tu hamesha ek trh se meri guide ki trh rahi hai. Jab bhi mai kuch galat decision lene wala hota hu ya kuch bhee, tune smjhaya hai kya sahi kya galat.</p>
+        <p>Kitna lucky hu ki teri jaisi dost mili. Sabke nasib aise nhi hote.</p>
+        <p>Ulta mein tujhe aise support nhi kr paya coz mujhe console nhi krne aata. But ye sab chhod, ye sab figure out kr lenge kabhi. Abhi mast reh!</p>
+        <p>Ab to aunty banne wali umar mein aa gayi tu, budhiya 😂</p>
+        <p>Thankyou re meri cuti Bandariya, tu meri life mein aayi. Meri bestie! Lots of pyaar pila dil pila dil 💛</p>
+        <p>Humesha khush reh, enjoy kr. Aur kuch bhee dikkat ho ya low feel kr rahi hogi to call/msg kr liya kr. Mein hu idhar!</p>
+      </div><div class="letter-end">Always cheering for you, <span>💛</span></div>
+      <button class="letter-continue" id="letterContinue">I've read your letter — next surprise 💛</button>
+
+      </section>
+    </article>
+  </div>
+  <script>
+    const modal = document.getElementById('letterModal');
+    const nextPage = document.getElementById('nextPage');
+    const wishToast = document.getElementById('wishToast');
+    const openLetterButton = document.getElementById('openLetter');
+    const arcadeLaunch = document.getElementById('arcadeLaunch');
+    const gameIsComplete = new URLSearchParams(location.search).get('gameComplete') === '1';
+    if (gameIsComplete) {
+      openLetterButton.hidden = false;
+      arcadeLaunch.hidden = true;
+      document.querySelector('.next-message').textContent = 'You completed the birthday challenge! A little letter is waiting for you. 💛';
+      // When returning from the completed arcade, open the celebration page directly.
+      nextPage.classList.add('active');
+      nextPage.setAttribute('aria-hidden', 'false');
+      document.getElementById('hero').style.display = 'none';
+      // After the arcade is completed, open the personal letter automatically.
+      window.addEventListener('load', () => setTimeout(openLetter, 450), { once: true });
+    } else {
+      openLetterButton.hidden = true;
+      arcadeLaunch.hidden = false;
+    }
+    const wishes = ['Itni bhi special mat ban, cake share karna padega! ','Bandariya, keep shining! ✨','Hasti reh, pagal. Teri smile achhi lagti hai! ✨ 🎂','Buddhi ho rahi hai, par harkatein wahi! 🫶','Stay crazy, stay happy! 🐒'];
+    let toastTimer;
+    function showToast(message) {
+      wishToast.textContent = message;
+      wishToast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => wishToast.classList.remove('visible'), 2300);
+    }
+    function openLetter() {
+      modal.classList.add('show'); modal.setAttribute('aria-hidden','false');
+      document.body.classList.add('modal-open'); document.getElementById('closeLetter').focus();
+    }
+    function closeLetter() {
+      modal.classList.remove('show'); modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('modal-open');
+      if(nextPage.classList.contains('active')) document.getElementById('openLetter').focus();
+    }
+    document.getElementById('openLetter').addEventListener('click', openLetter);
+    document.getElementById('readLetterBtn').addEventListener('click', () => {
+      const envelope = document.getElementById('envelope');
+      const stage = document.getElementById('envelopeStage');
+      const reveal = document.getElementById('letterReveal');
+      envelope.classList.add('opened');
+      stage.classList.add('envelope-opening');
+      setTimeout(() => {
+        stage.hidden = true;
+        reveal.hidden = false;
+        reveal.classList.add('letter-fade-in');
+      }, 950);
+    });
+    document.getElementById('letterContinue').addEventListener('click', () => {
+      closeLetter();
+      window.location.href = 'gallery.html';
+    });
+    document.getElementById('closeLetter').addEventListener('click', closeLetter);
+    document.getElementById('closeBackdrop').addEventListener('click', closeLetter);
+    document.addEventListener('keydown', e => { if(e.key === 'Escape' && modal.classList.contains('show')) closeLetter(); });
+
+    // Click any balloon: pop it, show a wish popup, then respawn it nearby.
+    const balloonColors = ['#f6b2c8', '#c9b9f2', '#ffe2a0', '#f6c4a7', '#a9d9df', '#b9dfc6', '#d9c0ed', '#f3a7a7'];
+    document.getElementById('hero').addEventListener('click', (event) => {
+      const balloon = event.target.closest('.balloon');
+      if (!balloon || balloon.classList.contains('popping')) return;
+      balloon.classList.add('popping');
+      const burst = document.createElement('span');
+      burst.className = 'balloon-burst'; burst.textContent = '✦';
+      balloon.appendChild(burst);
+      showToast(wishes[Math.floor(Math.random() * wishes.length)]);
+      setTimeout(() => {
+        balloon.classList.remove('popping');
+        balloon.querySelector('.balloon-burst')?.remove();
+        balloon.style.left = `${4 + Math.random() * 84}%`;
+        balloon.style.top = `${8 + Math.random() * 70}%`;
+        balloon.style.right = 'auto';
+        balloon.style.bottom = 'auto';
+        balloon.style.setProperty('--balloon-color', balloonColors[Math.floor(Math.random() * balloonColors.length)]);
+        balloon.classList.add('respawned');
+      }, 520);
+    });
+
+    document.getElementById('celebrateButton').addEventListener('click', () => {
+      for(let i=0;i<58;i++) {
+        const bit=document.createElement('span'); bit.className='confetti';
+        bit.textContent=['✦','💛','✿','💛','•'][i%5];
+        bit.style.left=Math.random()*100+'vw'; bit.style.animationDelay=Math.random()*.7+'s';
+        document.body.appendChild(bit); setTimeout(()=>bit.remove(),3200);
+      }
+      setTimeout(() => { nextPage.classList.add('active'); nextPage.setAttribute('aria-hidden','false'); }, 350);
+    });
+
+    document.getElementById('backHome').addEventListener('click', () => {
+      nextPage.classList.remove('active'); nextPage.setAttribute('aria-hidden','true');
+    });
+
+    // The rope and monkey form one pendulum. Aim the party popper at the pointer.
+    const monkeyStage = document.getElementById('monkeyStage');
+    const partyPopper = document.getElementById('partyPopper');
+    let aimX = window.innerWidth * .72, aimY = window.innerHeight * .38;
+    function aimPartyPopper(clientX, clientY) {
+      aimX = clientX; aimY = clientY;
+      const rect = monkeyStage.getBoundingClientRect();
+      const originX = rect.left + rect.width * .57;
+      const originY = rect.top + rect.height * .56;
+      const angle = Math.atan2(clientY - originY, clientX - originX) * 180 / Math.PI;
+      partyPopper.style.setProperty('--aim-angle', `${Math.max(-75, Math.min(75, angle))}deg`);
+    }
+    window.addEventListener('pointermove', e => aimPartyPopper(e.clientX, e.clientY));
+    monkeyStage.addEventListener('pointerdown', e => {
+      if (e.target.closest('.monkey-caption')) return;
+      aimPartyPopper(e.clientX, e.clientY);
+      const rect = monkeyStage.getBoundingClientRect();
+      const burst = document.createElement('span');
+      burst.className = 'firework-burst';
+      burst.style.left = `${e.clientX - rect.left}px`;
+      burst.style.top = `${e.clientY - rect.top}px`;
+      burst.innerHTML = '<i>✦</i><i>✧</i><i>•</i><i>✿</i><i>💛</i><i>✦</i><i>•</i><i>✧</i>';
+      monkeyStage.appendChild(burst);
+      partyPopper.classList.remove('popper-fire');
+      void partyPopper.offsetWidth;
+      partyPopper.classList.add('popper-fire');
+      setTimeout(() => burst.remove(), 950);
+    });
+  </script>
+</body>
+</html>

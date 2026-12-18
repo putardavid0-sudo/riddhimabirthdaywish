@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7fb">
+  <title>Riddhima's Birthday Arcade 🎮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="arcade.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="arcade-top">
+    <a class="back-link" href="index.html">← Birthday page</a>
+    <div class="mini-brand">✿ Riddhima's Arcade</div>
+    <div class="tokens">♡ <span id="collectedCount">0</span>/6 gifts</div>
+  </header>
+
+  <main class="arcade-layout">
+    <section class="intro">
+      <p class="eyebrow">ROUND 01 · THE BIRTHDAY CHALLENGE</p>
+      <h1>Ready, <em>Bandariya?</em></h1>
+      <p>Move the claw, line it up with a gift and grab your surprise. No cheating!</p>
+      <div class="instruction-pill"><span>🎮</span> Use ← → or the buttons, then press GRAB!</div>
+    </section>
+
+    <section class="machine-wrap" aria-label="Playable birthday claw machine">
+      <div class="machine">
+        <div class="machine-header"><span>★ PRIZE ZONE ★</span><span class="machine-lights">● ● ●</span></div>
+        <div class="machine-window" id="machineWindow">
+          <div class="rail"></div>
+          <div class="monkey-assembly" id="clawAssembly" aria-label="A little monkey picking up gifts">
+            <div class="monkey-cable"></div>
+            <div class="arcade-monkey" id="arcadeMonkey">
+              <span class="monkey-body">🐒</span>
+              <span class="monkey-grab-hand">✊</span>
+              <span class="monkey-carry" id="monkeyCarry">🎁</span>
+            </div>
+          </div>
+          <div class="prize-floor"></div>
+          <button class="prize prize-1" data-prize="0" aria-label="Pink gift">🎁</button>
+          <button class="prize prize-2" data-prize="1" aria-label="Teddy bear">🎁</button>
+          <button class="prize prize-3" data-prize="2" aria-label="Heart gift">🎁</button>
+          <button class="prize prize-4" data-prize="3" aria-label="Cupcake">🎁</button>
+          <button class="prize prize-5" data-prize="4" aria-label="Star gift">🌟</button>
+          <button class="prize prize-6" data-prize="5" aria-label="Mystery gift">🎁</button>
+          <div class="machine-message" id="machineMessage">Pick your first gift, birthday girl!</div>
+        <div class="output-unit" aria-label="Surprise card output machine">
+          <div class="output-label">SURPRISE CARD PRINTER</div>
+          <div class="output-slot"><span class="slot-glow"></span><span class="slot-card-icon">💌</span></div>
+          <div class="output-status" id="outputStatus">WAITING FOR YOUR GIFT…</div>
+        </div>
+        </div>
+        <div class="machine-controls">
+          <div class="joystick-hint">MOVE</div>
+          <div class="move-controls">
+            <button class="control-btn" id="leftBtn" aria-label="Move claw left">←</button>
+            <button class="control-btn" id="rightBtn" aria-label="Move claw right">→</button>
+          </div>
+          <button class="grab-btn" id="grabBtn">GRAB THE GIFT <span>✦</span></button>
+        </div>
+        <div class="machine-foot"><span>RIDDHIMA EDITION</span><span>100% PYAAR · 0% SKILL ISSUE</span></div>
+      </div>
+    </section>
+
+    <aside class="side-note">
+      <div class="note-icon">💛</div>
+      <h2>What's inside?</h2>
+      <p>Six little surprises, specially packed for you.</p>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <p class="small-note" id="progressText">0 gifts collected. Your mission starts now!</p>
+      <div class="saved-surprises">
+        <div class="saved-heading"><span>💌 Saved surprise cards</span><span id="savedCount">0</span></div>
+        <p class="saved-hint">Missed a message? Tap any card to read it again.</p>
+        <div class="saved-card-list" id="savedCardList">
+          <div class="saved-empty" id="savedEmpty">Your collected cards will appear here ✨</div>
+        </div>
+      </div>
+      <button class="reset-btn" id="resetBtn">↻ Start again</button>
+    </aside>
+  </main>
+
+  <div class="flying-card-stage" id="flyingCardStage" aria-hidden="true">
+    <article class="flying-message-card" id="flyingMessageCard">
+      <div class="card-topline">✦ A LITTLE SURPRISE FOR YOU ✦</div>
+      <div class="flying-card-emoji" id="flyingCardEmoji">💛</div>
+      <h2 id="flyingCardTitle">A tiny reminder</h2>
+      <p id="flyingCardMessage">You are one of a kind, Bandariya!</p>
+      <div class="card-signoff">MADE WITH LOTS OF PYAAR 💛</div>
+    </article>
+  </div>
+
+  <div class="gift-modal" id="giftModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <article class="gift-card">
+      <button class="close-gift" id="closeGift" aria-label="Close">×</button>
+      <div class="gift-confetti">✦　♡　✧</div>
+      <div class="gift-emoji" id="giftEmoji">🎁</div>
+      <p class="gift-label">YOU UNLOCKED A SURPRISE!</p>
+      <h2 id="giftTitle">A little something</h2>
+      <p id="giftMessage"></p>
+      <button class="continue-btn" id="continueBtn">Back to the machine 💛</button>
+    </article>
+  </div>
+
+  <div class="win-screen" id="winScreen" aria-hidden="true">
+    <div class="win-card">
+      <div class="win-crown">👑</div>
+      <p class="eyebrow">MISSION COMPLETED</p>
+      <h2>YOU DID IT,<br><em>RIDDHIMA!</em></h2>
+      <p>All six gifts collected. Officially the luckiest Bandariya in the universe. 🐒💗</p>
+      <div class="mega-gift">🎁✨🎀</div>
+      <p class="final-note">One last thing: never stop being your wonderfully pagal self. I'm always cheering for you!</p>
+      <a class="home-btn" href="index.html?gameComplete=1">Read your birthday letter 💌</a><a class="gallery-letter-link" href="index.html">Back to birthday page ♡</a>
+    </div>
+  </div>
+
+  <script src="arcade.js"></script>
+</body>
+</html>
